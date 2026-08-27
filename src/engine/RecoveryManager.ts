@@ -196,7 +196,21 @@ export class RecoveryManager {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       const tmp = `${dest}.restore-tmp`;
       fs.copyFileSync(src, tmp);
-      fs.renameSync(tmp, dest);
+      try {
+        // Atomic rename is preferred — but on Windows, renaming over a file that
+        // is currently open (e.g., the caller's better-sqlite3 handle) throws
+        // EPERM. Fall back to a plain copy in that case; the caller is expected
+        // to re-open after restore completes (14 §9).
+        fs.renameSync(tmp, dest);
+      } catch (e: any) {
+        if (e?.code === 'EPERM' || e?.code === 'EBUSY' || e?.code === 'EACCES') {
+          fs.copyFileSync(src, dest);
+          try { fs.unlinkSync(tmp); } catch { /* best-effort */ }
+        } else {
+          try { fs.unlinkSync(tmp); } catch { /* best-effort */ }
+          throw e;
+        }
+      }
       staleWalShm.push(`${dest}-wal`, `${dest}-shm`);
     }
     // Clean up any pre-existing WAL/SHM for the restored DB file
