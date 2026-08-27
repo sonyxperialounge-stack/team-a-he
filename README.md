@@ -2,9 +2,9 @@
 
 # 🧠 Team-A HIGH-END
 
-**Multi-Agent Orchestration Framework — ek AI ko do, wo sab karega**
+**Multi-Agent Orchestration Framework — Hand a single file to any AI, and it does everything end-to-end.**
 
-Production-ready TypeScript framework for orchestrating multiple AI agents (teammates) that collaborate on tasks — with real process/HTTP adapters, SQLite WAL persistence, event journaling, crash recovery, security gates, and a single-writer lock.
+A production-ready TypeScript framework for orchestrating multiple AI agents (teammates) that collaborate on tasks — with real process/HTTP adapters, SQLite WAL persistence, event journaling, crash recovery, security gates, and a single-writer lock.
 
 `team-a` CLI · Library API · 223 tests · 100% automatable code complete
 
@@ -15,7 +15,7 @@ Production-ready TypeScript framework for orchestrating multiple AI agents (team
 ## 📖 Table of Contents
 
 - [What is this?](#-what-is-this)
-- [The "Give it to any AI" concept](#-the-give-it-to-any-ai-concept)
+- [The "Hand it to any AI" concept](#-the-hand-it-to-any-ai-concept)
 - [Features](#-features)
 - [Architecture](#-architecture)
 - [Quick Start](#-quick-start)
@@ -34,28 +34,28 @@ Production-ready TypeScript framework for orchestrating multiple AI agents (team
 
 **Team-A HIGH-END** is a framework that turns **one human + one AI** into a **whole team of agents**.
 
-You describe what you want — *"mujhe ek chat app bana do jisme 2 agents baat kar sake"* — and the system:
+You describe what you want — *"Build me a chat app where two agents can talk to each other"* — and the system:
 
 1. Breaks your requirement into **prioritized tasks** (P0 → P3)
 2. Spins up **teammates** (Backend, Frontend, Reviewer...) via real adapters (OpenCode CLI, HTTP API, or process)
 3. Schedules tasks with **dependency graphs** (DAG, deadlock-free)
-4. Manages **mentions & speaker selection** (`@Backend ye karo` → resolves to the right agent)
+4. Manages **mentions & speaker selection** (`@Backend please take this task` → resolves to the right agent)
 5. Persists everything in **SQLite WAL** with an **event journal** (auditable, recoverable)
 6. Enforces **security policies** (command gates, path gates, secret redaction, permission profiles)
 7. Backs up with **checksum verification** and exports **redacted packages**
 
 ---
 
-## 🤖 The "Give it to any AI" concept
+## 🤖 The "Hand it to any AI" concept
 
-> **The whole point: you hand a single file to ANY AI, and the AI does everything — start to finish.**
+> **The whole point: you hand a single file to ANY AI, and the AI does everything — start to finish. You just describe what you want, in any language.**
 
 ### `start-here.md`
 
-This repo ships with **[`start-here.md`](./start-here.md)** — a self-contained execution guide. Give it to any AI (opencode, Claude, GPT, Gemini — doesn't matter) and say:
+This repo ships with **[`start-here.md`](./start-here.md)** — a self-contained execution guide. Give it to any AI (opencode, Claude, GPT, Gemini — it doesn't matter) and say:
 
 ```
-start-here.md padho aur yeh kaam karo: "mujhe ek notes app bana do jisme login ho"
+Read start-here.md, then do this: "Build me a notes app with login"
 ```
 
 The AI will:
@@ -68,7 +68,7 @@ The AI will:
 6. ✅ Create a backup + redacted export
 7. ✅ Give you a simple report — what was built, how to run it
 
-**You just type your requirement in your own language (Hindi/Hinglish/English — anything). The AI handles the rest.**
+**You just type your requirement in your own language. The AI handles the rest.**
 
 ### The 10 AI Rules (in `start-here.md`)
 
@@ -103,7 +103,7 @@ The AI will:
 ### Persistence
 - **SQLite WAL** — 16 tables (events, tasks, decisions, findings, leases, locks, idempotency, rooms, sessions, contracts, checkpoints, backups, archive...)
 - **EventJournal** — event + projection in one transaction, monotonic seq
-- **LockManager** — single-writer lock (19 §2): atomic `O_EXCL`, 15s heartbeat, stale detection (>60s or dead pid), never silently stolen, SQLite `BEGIN IMMEDIATE` hold
+- **LockManager** — single-writer lock: atomic `O_EXCL`, 15s heartbeat, stale detection (>60s or dead pid), never silently stolen, SQLite `BEGIN IMMEDIATE` hold
 - **IdempotencyManager** — dedupe operations
 - **Backup/Restore** — sha256 per file + manifest checksum, verify-by-re-read, checksum-mismatch abort, pre-restore safety backup
 
@@ -139,18 +139,18 @@ The AI will:
 └──────────────┬──────────────────────────────────────┘
                │
 ┌──────────────▼──────────────────────────────────────┐
-│                  ADAPTERS (06 §7-§9)                │
+│                  ADAPTERS                           │
 │  OpenCode │ CLI (process) │ API (HTTP) │ Fake       │
 └──────────────┬──────────────────────────────────────┘
                │
 ┌──────────────▼──────────────────────────────────────┐
-│                PERSISTENCE (11 §8)                  │
+│                PERSISTENCE                          │
 │  SQLite WAL · EventJournal · LockManager ·          │
 │  IdempotencyManager · Backups                       │
 └──────────────┬──────────────────────────────────────┘
                │
 ┌──────────────▼──────────────────────────────────────┐
-│                  SECURITY (10)                      │
+│                  SECURITY                           │
 │  PolicyEngine │ CommandGate │ PathGate │            │
 │  SecretRedactor │ Permissions                       │
 └─────────────────────────────────────────────────────┘
@@ -185,7 +185,8 @@ src/
 ### 1. Install
 
 ```bash
-cd D:\multiworker-opencode\duo-chat\Team-A-HIGH-END\Team-A_HE
+git clone https://github.com/sonyxperialounge-stack/team-a-he.git
+cd team-a-he
 npm install          # deps (better-sqlite3 native build)
 npm link             # optional: makes `team-a` available globally
 npx tsc              # build -> dist/
@@ -204,7 +205,7 @@ npx tsc --noEmit && npx eslint src && npm test && npx tsc
 ### 3. Initialize your project
 
 ```bash
-cd C:\my-real-project
+cd /path/to/your/project
 team-a init --project-root .            # default 3 teammates
 team-a init --interactive --project-root .   # guided wizard
 ```
@@ -213,7 +214,7 @@ team-a init --interactive --project-root .   # guided wizard
 
 ```bash
 team-a task add --title "Auth API" --priority P0 --project-root .
-team-a chat "@Backend ye login API ka kaam lo" --project-root .
+team-a chat "@Backend please take the login API task" --project-root .
 team-a start --project-root .           # session + crash recovery
 team-a backup --project-root .          # checksum-verified backup
 team-a doctor --project-root .          # 20-field health check
@@ -230,13 +231,13 @@ team-a doctor --project-root .          # 20-field health check
 | `team-a status` | Lock, journal count, tasks, rooms | ❌ |
 | `team-a start` | Acquire lock, crash reconciliation, SESSION_STARTED | ✅ |
 | `team-a stop` | End session / remove stale lock | — |
-| `team-a lock [--force-steal]` | Lock info; steal only when stale (19 §2) | ❌ |
+| `team-a lock [--force-steal]` | Lock info; steal only when stale | ❌ |
 | `team-a task add --title X --priority P0..P3` | Insert task (first write creates DB) | ✅ |
 | `team-a task list` | List tasks | ❌ |
 | `team-a teammate add --name X --adapter a --model m [--permissions p]` | Add teammate | ✅ |
 | `team-a teammate list` / `team-a model list` | Roster / models | ❌ |
 | `team-a room [archive <id>]` | Rooms summary / archive | ❌ / ✅ |
-| `team-a chat "<message>"` | Mention resolution + speaker (04 §5) | ✅ |
+| `team-a chat "<message>"` | Mention resolution + speaker selection | ✅ |
 | `team-a secret add --ref r --value v` | Store secret (value never echoed) | ✅ |
 | `team-a secret list` | Show secret refs only | ❌ |
 | `team-a backup` / `backup list` | Create / list checksum-verified backups | ✅ / ❌ |
@@ -245,7 +246,7 @@ team-a doctor --project-root .          # 20-field health check
 | `team-a logs` | List `.team-a/logs/` | ❌ |
 | `team-a --version` / `--help` | Info | ❌ |
 
-**Lock rules (19 §2):** read-only commands never need the lock; write commands acquire it and exit `2` if another process holds it. Stale locks (>60s heartbeat or dead pid) can be force-stolen after confirming the holder is gone.
+**Lock rules:** read-only commands never need the lock; write commands acquire it and exit `2` if another process holds it. Stale locks (>60s heartbeat or dead pid) can be force-stolen after confirming the holder is gone.
 
 ---
 
@@ -281,7 +282,7 @@ engine.addDependency('task2', 'task1');                  // task2 needs task1 (c
 engine.getRunnableTasks();                               // P0 > P1 > P2 > P3, deps satisfied
 
 // ── Mention resolution & speaker ────────────────────────
-const mentions = ta.resolveMentions('@Backend ye karo', teammates);
+const mentions = ta.resolveMentions('@Backend please take this', teammates);
 const speaker = ta.selectSpeaker(teammates, mentions);   // +3 mention, +2 owner
 
 // ── Security policy ─────────────────────────────────────
@@ -297,7 +298,7 @@ const journal = new ta.EventJournal(db);
 journal.appendEventAndProject({ event_id: 'evt_1', event_type: 'TASK_STARTED', payload: {} }, () => {});
 
 // ── Recovery + Backup ───────────────────────────────────
-await ta.RecoveryManager.reconcileWithDB(db, journal);   // 14 §5 9-step reconciliation
+await ta.RecoveryManager.reconcileWithDB(db, journal);   // 9-step reconciliation
 const id = ta.RecoveryManager.createBackup('manual', 'all', '/path');
 ta.RecoveryManager.restoreBackup(id, '/path');           // checksum-abort, pre-restore safety
 
@@ -317,12 +318,12 @@ ta.globalMetrics.snapshot();                             // counters + p95 histo
 ## 📁 Project Structure
 
 ```
-Team-A_HE/
+team-a-he/
 ├── src/                  # 37 source files (TypeScript, strict)
 ├── tests/                # 38 test suites / 223 tests
-├── dist/                 # build output (CLI binary: dist/cli/main.js)
-├── .apex/                # APEX ledger (current: config, PROGRESS, FINDINGS, DECISIONS)
-├── .team-a/              # runtime state (created by `team-a init`, gitignored)
+├── dist/                 # build output (CLI binary: dist/cli/main.js) — gitignored
+├── node_modules/         # deps — gitignored
+├── .team-a/              # runtime state (created by `team-a init`) — gitignored
 ├── package.json          # bin: team-a, main: dist/index.js
 ├── tsconfig.json         # strict, ES2022, CommonJS
 ├── jest.config.js        # ignores .apex/ dist/ node_modules
@@ -352,7 +353,7 @@ npm test                  # or: npx jest --runInBand — 38 suites / 223 tests
 
 ## 🔐 Security
 
-- **Single-writer lock** — atomic acquire, heartbeat, stale detection, no silent stealing (19 §2)
+- **Single-writer lock** — atomic acquire, heartbeat, stale detection, no silent stealing
 - **Command gate** — blocks env dumps, injection metacharacters, reverse shells
 - **Path gate** — lexical + realpath containment, symlink/junction escape blocked, UNC protection
 - **Policy engine** — 11 permission classes, 3 profiles, lease-boundary enforcement, destructive-command detection
@@ -366,7 +367,7 @@ npm test                  # or: npx jest --runInBand — 38 suites / 223 tests
 
 | File | What it covers |
 |------|----------------|
-| [`start-here.md`](./start-here.md) | **Give this to any AI** — full execution guide (rules, flow, commands, API) |
+| [`start-here.md`](./start-here.md) | **Hand this to any AI** — full execution guide (rules, flow, commands, API) |
 | [`INSTALL.md`](./INSTALL.md) | Installation + usage guide |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Module layout, design decisions |
 | [`ARCHITECTURE-DECISIONS.md`](./ARCHITECTURE-DECISIONS.md) | Recorded decisions (DEC-001..006) |
@@ -385,7 +386,7 @@ npm test                  # or: npx jest --runInBand — 38 suites / 223 tests
 | Item | Status |
 |------|--------|
 | **Live-certification legs** (real opencode round-trip, real HTTP endpoint, Linux matrix) | ⏳ NOT_RUN — needs a Linux machine with live runtime + credentials (see V-037..V-039) |
-| **Tier-6 independent audit** | ⏳ NOT_RUN — must be a different model/session (Law 6); packet ready in TIER6-PACKET.md |
+| **Tier-6 independent audit** | ⏳ NOT_RUN — must be a different model/session; packet ready in TIER6-PACKET.md |
 | **Adapters `compatibilityState`** | `assumed` until the live checklist is recorded — honest by design |
 | **`chat` CLI command** | Resolves mentions + speaker only; live model call requires an adapter + real runtime config |
 
@@ -399,6 +400,6 @@ ISC — see [LICENSE](./LICENSE).
 
 <div align="center">
 
-**Made with ❤️ — 100% automatable code complete. Ek baar me khatam. 🚀**
+**Built with ❤️ — 100% automatable code complete.**
 
 </div>
